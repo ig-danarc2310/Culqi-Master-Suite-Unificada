@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culqi Master Suite Unificada ✅</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <style>
+        /* === VARIABLES GLOBALES UNIFICADAS (MODO OSCURO - CULQI) === */
+        :root {
+            --bg: #000000;          /* Negro profundo */
+            --surface: #141414;     /* Gris muy oscuro para tarjetas */
+            --input-bg: #1e1e1e;
+            --text: #ffffff;        /* Blanco puro */
+            --text-dim: #999999;    /* Gris para textos secundarios */
+            --border: #333333;      
+            --btn-border: #555555;
+            --accent: #FF7A00;      /* Naranja principal de Culqi */
+            --success: #FF9800;     /* Naranja medio */
+            --warning: #FFB74D;     /* Naranja claro / ambar */
+            --danger: #E65100;      /* Naranja oscuro / óxido */
+            --gap: 12px;
+            --radius: 10px;
+            --main-width: 650px;
+        }
+
+        /* === MODO CLARO (CULQI: BLANCO Y NARANJA) === */
+        body.light-mode {
+            --bg: #ffffff;          /* Fondo blanco limpio */
+            --surface: #f5f5f5;     /* Gris muy claro para tarjetas */
+            --input-bg: #e5e5e5;    
+            --text: #1a1a1a;        /* Texto casi negro (como el logo) */
+            --text-dim: #666666;    
+            --border: #cccccc;      
+            --btn-border: #999999;
+            --accent: #FF7A00;      /* Naranja principal de Culqi */
+            --success: #F57C00;     
+            --warning: #FF9800;     
+            --danger: #D84315;      
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg); 
+            color: var(--text); 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px 10px; 
+            transition: all 0.3s ease;
+        }
+
+        /* === NAVEGACIÓN UNIFICADA CON TOOLTIP === */
+        .nav-bubbles {
+            display: flex;
+            gap: 10px;
+            background: var(--surface);
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            max-width: 100%;
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+
+        .bubble {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            background: var(--input-bg);
+            color: var(--text-dim);
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            position: relative; 
+        }
+
+        .bubble.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 122, 0, 0.3);
+            border-color: var(--accent);
+        }
+        body.light-mode .bubble.active { color: #ffffff; }
+
+        .bubble:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* DISEÑO DE TOOLTIP PERSONALIZADO */
+        .bubble::after {
+            content: attr(data-title);
+            position: absolute;
+            bottom: calc(100% + 5px);
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--text);
+            color: var(--bg);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .bubble::before { 
+            content: '';
+            position: absolute;
+            bottom: calc(100% + 1px);
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--text) transparent transparent transparent;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            z-index: 1001;
+        }
+        .bubble:hover::after {
+            opacity: 1;
+            visibility: visible;
+            bottom: calc(100% + 10px);
+        }
+        .bubble:hover::before {
+            opacity: 1;
+            visibility: visible;
+            bottom: calc(100% + 5px);
+        }
+
+        /* === CONTENEDORES === */
+        .tool-container {
+            display: none;
+            flex-direction: column;
+            gap: var(--gap);
+            width: 100%;
+            max-width: var(--main-width);
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .tool-container.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card { 
+            background: var(--surface); 
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px; 
+            display: flex; 
+            flex-direction: column;
+            gap: 10px;
+            transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card.collapsed {
+            max-height: 45px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        h2 { 
+            text-align: center; 
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            user-select: none;
+        }
+
+        /* === ESTILOS COMPARTIDOS VARIOS === */
+        .cismo-label {
+            font-family: 'Consolas', monospace;
+            font-size: 0.65rem;
+            text-align: center;
+            background: var(--border);
+            padding: 6px;
+            border-radius: 6px;
+            color: var(--warning);
+            text-transform: uppercase;
+        }
+
+        /* === HERRAMIENTA 1: DASHBOARD === */
+        .dashboard-wrapper { display: flex; flex-direction: column; gap: var(--gap); width: 100%; }
+        .btn-select { background: transparent !important; border: 1px solid var(--btn-border) !important; color: var(--text) !important; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; border-radius: 8px; }
+        .btn-select.active { border-color: var(--accent) !important; border-width: 2px !important; }
+        .time-setter-wrapper { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; }
+        .time-label { font-size: 0.8rem; font-weight: bold; }
+        .time-input-custom { background: transparent !important; border: 1px solid var(--btn-border) !important; color: var(--text) !important; font-size: 0.8rem; padding: 4px 6px; width: 75px; text-align: center; border-radius: 6px; font-family: 'Consolas', monospace; -webkit-appearance: none; appearance: none; }
+        .time-input-custom::-webkit-calendar-picker-indicator { display: none !important; -webkit-appearance: none; }
+        .time-input-custom::-webkit-inner-spin-button { display: none !important; -webkit-appearance: none; }
+        .timers-row { display: flex; gap: var(--gap); width: 100%; }
+        .timer-carousel { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .carousel-btn { background: none; border: none; color: var(--text); cursor: pointer; font-size: 1rem; padding: 0 4px; opacity: 0.6; user-select: none; }
+        .carousel-btn:hover { opacity: 1; }
+        .carousel-content { flex: 1; display: none; }
+        .carousel-content.active { display: block; }
+        .timer-card { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+        .label-s { font-size: 0.6rem; font-weight: bold; color: var(--text-dim); text-transform: uppercase; }
+        .clock-v { font-family: 'Consolas', monospace; font-size: 1.5rem; font-weight: bold; }
+        .c-eod { color: var(--success); }
+        .c-break { color: var(--accent); }
+        .timer-actions { display: flex; justify-content: center; gap: 8px; }
+        .btn-t-emoji { width: 36px; height: 36px; border-radius: 8px; font-size: 1.1rem; border: none; cursor: pointer; transition: 0.2s; }
+        .btn-reset { background: var(--danger); color: white; border: none; padding: 6px; border-radius: 6px; font-size: 0.65rem; font-weight: bold; text-transform: uppercase; cursor: pointer; width: 100%; }
+        .mode-row { display: flex; gap: 8px; }
+        .btn-mode { flex: 1; padding: 8px; font-size: 0.7rem; border-radius: 6px; font-weight: bold; }
+        .speech-area { display: flex; align-items: center; gap: 8px; }
+        .nav-btn { background: none; border: none; color: var(--text); font-size: 1.2rem; cursor: pointer; opacity: 0.5; padding: 5px; }
+        .speech-box { flex: 1; padding: 12px; min-height: 80px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; border-left: 3px solid var(--accent); }
+        .s-title { font-size: 0.55rem; color: var(--accent); font-weight: bold; margin-bottom: 4px; display: block; }
+        .s-text { font-size: 0.85rem; line-height: 1.4; }
+        .controls-row { display: flex; justify-content: center; gap: 16px; align-items: center; }
+        .emoji-group { display: flex; gap: 6px; }
+        .btn-emoji { width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; }
+        .btn-sq { border-radius: 6px; }
+        .f-row { display: flex; gap: var(--gap); }
+        .f-field { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+        .f-label { font-size: 0.6rem; font-weight: bold; color: var(--text-dim); text-transform: uppercase; cursor: pointer; }
+        .btn-add { background: var(--accent); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; text-transform: uppercase; cursor: pointer; font-size: 0.8rem; }
+        body.light-mode .btn-add { color: #ffffff; }
+        .hist-view { padding: 12px; font-family: 'Consolas', monospace; font-size: 0.75rem; height: 150px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+        .footer-actions { display: flex; flex-direction: row; gap: 8px; }
+        .btn-foot { flex: 1; padding: 10px 2px; border-radius: 8px; border: none; font-weight: bold; text-transform: uppercase; cursor: pointer; font-size: 0.58rem; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+        /* === HERRAMIENTA 2: NOTAS === */
+        textarea { width: 100%; min-height: 120px; background: rgba(128,128,128,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 12px; color: var(--text); font-family: inherit; font-size: 0.85rem; resize: vertical; }
+        .action-bar { display: flex; gap: 5px; }
+        .mini-btn { background: transparent; border: 1px solid var(--btn-border); color: var(--text); padding: 5px 10px; border-radius: 5px; font-size: 0.6rem; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.2s; }
+        .mini-btn:hover { background: var(--border); }
+        .note-alert { background: rgba(255, 122, 0, 0.08); border-left: 3px solid var(--accent); padding: 12px; font-size: 0.7rem; color: var(--text-dim); border-radius: 0 8px 8px 0; }
+        .label-mini { font-size: 0.55rem; font-weight: bold; color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+        /* === HERRAMIENTA 3: SOPORTE === */
+        .info-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+        .info-item { background: rgba(128,128,128,0.05); padding: 10px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+        .sla-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+        .sla-table td { padding: 8px; border-bottom: 1px solid var(--border); }
+        .val-tabs { display: flex; gap: 5px; }
+        .tab-btn { flex: 1; background: transparent; border: 1px solid var(--btn-border); color: var(--text); padding: 10px; border-radius: 8px; font-size: 0.65rem; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.2s; }
+        .tab-btn.active { border-color: var(--accent); color: var(--accent); border-width: 2px; }
+        .val-content { background: rgba(128,128,128,0.02); border: 1px solid var(--border); border-radius: 8px; padding: 15px; font-size: 0.8rem; display: none; }
+        .val-content.active { display: block; }
+        .step { margin-bottom: 6px; padding-left: 15px; position: relative; }
+        .step::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        /* === HERRAMIENTA 4: TIPIFICADOR === */
+        .category-title { font-size: 0.75rem; font-weight: bold; color: var(--text-dim); text-transform: uppercase; margin: 15px 0 5px 0; display: flex; align-items: center; gap: 10px; }
+        .category-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+        .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .btn-tip { background: rgba(128,128,128,0.05); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; text-align: left; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .cat-consulta:hover { border-color: var(--accent); background: rgba(255, 122, 0, 0.1); }
+        .cat-solicitud:hover { border-color: var(--success); background: rgba(245, 124, 0, 0.1); }
+        .cat-reclamo:hover { border-color: var(--warning); background: rgba(255, 152, 0, 0.1); }
+        .cat-incidencia:hover { border-color: var(--danger); background: rgba(216, 67, 21, 0.1); }
+
+        /* === HERRAMIENTA 5: CALCULADORA === */
+        .f-col { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+        label { font-size: 0.65rem; font-weight: bold; color: var(--text-dim); text-transform: uppercase; }
+        input, select { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--input-bg); color: var(--text); font-size: 0.85rem; width: 100%; font-family: inherit; transition: border-color 0.2s; }
+        input[type="number"] { font-family: 'Consolas', monospace; font-weight: bold; }
+        input:focus, select:focus { border-color: var(--accent); }
+        select option { background: var(--bg); color: var(--text); }
+        .checkbox-container { display: flex; align-items: center; gap: 8px; background: rgba(128,128,128,0.05); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; user-select: none; margin-top: 2px; }
+        .checkbox-container input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent); }
+        .checkbox-container span { font-size: 0.75rem; font-weight: bold; color: var(--text); }
+        .results-box { background: rgba(128,128,128,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; gap: 12px; border-left: 4px solid var(--success); }
+        .result-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+        .val-desc { font-weight: bold; color: var(--text); font-family: 'Consolas', monospace; }
+        .val-total { font-size: 1.3rem; font-weight: bold; color: var(--success); font-family: 'Consolas', monospace; }
+        .speech-container { margin-top: 5px; }
+        .speech-text { font-size: 0.85rem; color: var(--text); line-height: 1.6; background: rgba(255, 122, 0, 0.05); border: 1px solid var(--accent); padding: 15px; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+        .speech-text:hover { border-color: var(--success); }
+        .highlight { color: var(--accent); font-weight: bold; } 
+        .btn-main { background: var(--success); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; text-transform: uppercase; cursor: pointer; font-size: 0.8rem; transition: 0.2s; margin-top: 5px; }
+        body:not(.light-mode) .btn-main { color: white; }
+        .btn-main:active { transform: scale(0.98); }
+        .hidden { display: none !important; }
+
+        /* === HERRAMIENTA 6: PLANTILLAS === */
+        #botonesPlantillas { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .btn-plantilla { padding: 8px 14px; background-color: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.75rem; transition: 0.2s; text-transform: uppercase; }
+        .btn-plantilla:hover { border-color: var(--accent); }
+        .btn-plantilla.activo { background-color: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 0 10px rgba(255, 122, 0, 0.3); }
+        .btn-principal { background-color: #333 !important; color: white !important; border-color: #333 !important; }
+        body.light-mode .btn-principal { background-color: #555 !important; border-color: #555 !important; }
+        .btn-principal:hover { filter: brightness(1.2); }
+        .plantilla-titulo { font-size: 0.85rem; font-weight: bold; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+        .campo-vertical { margin-bottom: 10px; width: 100%; display: flex; flex-direction: column; gap: 4px; }
+        .campo-vertical label { font-size: 0.65rem; font-weight: bold; color: var(--text-dim); text-transform: uppercase; }
+        .campo-row { display: flex; align-items: center; margin-bottom: 8px; gap: 8px; width: 100%; }
+        .campo-row label { font-size: 0.65rem; font-weight: bold; color: var(--text-dim); white-space: nowrap; flex-shrink: 0; width: 75px; text-transform: uppercase; }
+        .campo-pregunta { margin-bottom: 10px; width: 100%; display: flex; flex-direction: column; gap: 4px; }
+        .campo-pregunta .pregunta-label { font-size: 0.7rem; font-weight: bold; color: var(--text); line-height: 1.3; }
+        .campo-pregunta textarea { resize: none; overflow: hidden; }
+        .campo-fijo, .texto-fijo-bloque { font-size: 0.75rem; color: var(--text); background: rgba(255, 122, 0, 0.08); border-left: 3px solid var(--accent); border-radius: 4px; padding: 8px 10px; margin-bottom: 8px; line-height: 1.4; word-break: break-word; }
+        .plantilla-sep { border: none; border-top: 1px dashed var(--border); margin: 12px 0; }
+        .btn-copiar { width: 100%; padding: 14px; margin-top: 10px; background-color: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.8rem; text-transform: uppercase; transition: 0.2s; }
+        body.light-mode .btn-copiar { color: #ffffff; }
+        .btn-copiar:active { transform: scale(0.98); }
+        .btn-copiar.copiado { background-color: var(--success); color: white; }
+        
+        #botonesRapidos { display: flex; gap: 10px; margin-top: 5px; }
+        .btn-rapido { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.75rem; color: white; transition: 0.2s; text-transform: uppercase; }
+        .btn-rapido:active { transform: scale(0.97); }
+        .btn-rapido.solicitudes { background-color: var(--accent); }
+        .btn-rapido.solicitudes:hover { opacity: 0.9; }
+        .btn-rapido.reclamos { background-color: var(--warning); color: #000; }
+        .btn-rapido.reclamos:hover { opacity: 0.9; }
+        .btn-clear { padding: 12px; background-color: transparent; color: var(--danger); border: 1px solid var(--danger); border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.75rem; width: 100%; text-transform: uppercase; transition: 0.2s; }
+        .btn-clear:hover { background-color: var(--danger); color: white; }
+        .grid-basicos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 400px) { .grid-basicos { grid-template-columns: 1fr; } }
+
+        /* === TOAST UNIFICADO === */
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            padding: 10px 25px; border-radius: 30px; font-size: 0.8rem; font-weight: bold;
+            opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 9999;
+            white-space: nowrap; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .toast.visible { opacity: 1; }
+        .toast.azul { background: var(--accent); color: white; } /* Mantenemos nombres de clase JS, cambiamos color */
+        .toast.naranja { background: var(--warning); color: #000; }
+        .toast.verde { background: var(--success); color: white; }
+        .toast.rojo { background: var(--danger); color: white; }
+
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Pestañas de navegación -->
+    <nav class="nav-bubbles">
+        <div class="bubble active" data-title="Dashboard" onclick="switchTool('dashboard', this)">1</div>
+        <div class="bubble" data-title="Notas" onclick="switchTool('notas', this)">2</div>
+        <div class="bubble" data-title="Soporte" onclick="switchTool('soporte', this)">3</div>
+        <div class="bubble" data-title="Tipificador" onclick="switchTool('tipificador', this)">4</div>
+        <div class="bubble" data-title="Calculadora" onclick="switchTool('calculadora', this)">5</div>
+        <div class="bubble" data-title="Plantillas" onclick="switchTool('plantillas', this)">6</div>
+    </nav>
+
+    <!-- HERRAMIENTA 1: DASHBOARD -->
+    <section id="tool-dashboard" class="tool-container active">
+        <div class="dashboard-wrapper">
+            <div class="timers-row">
+                <div class="timer-card">
+                    <div class="timer-carousel">
+                        <button class="carousel-btn" onclick="rotateCountdown(-1)">❮</button>
+                        <div id="countdownContainer1" class="carousel-content active">
+                            <span class="label-s">Entrada 🏢</span>
+                            <div id="entryDisplay" class="clock-v c-eod" style="color: var(--accent);">00:00:00</div>
+                            <div class="time-setter-wrapper">
+                                <span class="time-label">Hora:</span>
+                                <input type="time" id="entryTime" class="time-input-custom" onchange="updateCountdownTarget(1)">
+                            </div>
+                        </div>
+                        <div id="countdownContainer2" class="carousel-content">
+                            <span class="label-s">Almuerzo 🍕</span>
+                            <div id="lunchDisplay" class="clock-v c-eod" style="color: var(--warning);">00:00:00</div>
+                            <div class="time-setter-wrapper">
+                                <span class="time-label">Hora:</span>
+                                <input type="time" id="lunchTime" class="time-input-custom" onchange="updateCountdownTarget(2)">
+                            </div>
+                        </div>
+                        <div id="countdownContainer3" class="carousel-content">
+                            <span class="label-s">Salida 🏠</span>
+                            <div id="eodDisplay" class="clock-v c-eod" style="color: var(--success);">00:00:00</div>
+                            <div class="time-setter-wrapper">
+                                <span class="time-label">Hora:</span>
+                                <input type="time" id="eodTime" class="time-input-custom" onchange="updateCountdownTarget(3)">
+                            </div>
+                        </div>
+                        <button class="carousel-btn" onclick="rotateCountdown(1)">❯</button>
+                    </div>
+                </div>
+                <div class="timer-card">
+                    <div id="display" class="clock-v c-break">00:00:00</div>
+                    <div class="timer-actions">
+                        <button class="btn-t-emoji" title="Corto (45s)" style="background:var(--text-dim); color:var(--bg);" onclick="startTimer(45)">⏳</button>
+                        <button class="btn-t-emoji" title="Almuerzo (1h)" style="background:var(--accent); color:#fff;" onclick="startTimer(3600)">🍔</button>
+                        <button class="btn-t-emoji" title="SS.HH (10m)" style="background:var(--border); color:var(--text);" onclick="startTimer(600)">🚽</button>
+                    </div>
+                    <button id="btnStop" class="btn-reset" onclick="stopTimer()" style="display:none; margin-top:4px;">Reset</button>
+                </div>
+            </div>
+
+            <div class="card" id="atencionComerciosCard">
+                <h2 onclick="toggleTheme()" id="atencionComerciosHeader" title="Click izquierdo: Tema | Click derecho: Contraer sección">Atención a Comercios</h2>
+                
+                <div class="mode-row">
+                    <button id="btnPers" class="btn-select btn-mode active" onclick="setModo('pers')">Personalizado</button>
+                    <button id="btnGen" class="btn-select btn-mode" onclick="setModo('gen')">General</button>
+                </div>
+
+                <div class="f-row" id="inputNombreRow">
+                    <div class="f-field" style="max-width: 80px;">
+                        <label class="f-label">Trato</label>
+                        <select id="prefijo" onchange="actualizarSpeeches()">
+                            <option value="Sr.">Sr.</option>
+                            <option value="Sra.">Sra.</option>
+                            <option value="Srta.">Srta.</option>
+                        </select>
+                    </div>
+                    <div class="f-field">
+                        <label class="f-label">Nombre o Apellido</label>
+                        <input type="text" id="nombreCl" placeholder="Daniel Archer..." oninput="actualizarSpeeches()">
+                    </div>
+                </div>
+
+                <div class="speech-area">
+                    <button class="nav-btn" onclick="cambiarSpeech(-1)">❮</button>
+                    <div class="speech-box" id="speechActiveCard" onclick="copiarSpeechActual()">
+                        <span class="s-title" id="activeLabel">SALUDO</span>
+                        <div class="s-text" id="activeText">...</div>
+                    </div>
+                    <button class="nav-btn" onclick="cambiarSpeech(1)">❯</button>
+                </div>
+
+                <div class="controls-row">
+                    <div class="emoji-group">
+                        <div class="btn-select btn-emoji active" onclick="irASpeech(0)">👋</div>
+                        <div class="btn-select btn-emoji" onclick="irASpeech(1)">⌛</div>
+                        <div class="btn-select btn-emoji" onclick="irASpeech(2)">⌛</div>
+                        <div class="btn-select btn-emoji" onclick="irASpeech(3)">❓</div>
+                        <div class="btn-select btn-emoji" onclick="irASpeech(4)">🫂</div>
+                    </div>
+                    <div class="emoji-group">
+                        <div class="btn-select btn-emoji btn-sq" id="p_m" onclick="setPeriodo('mañana')">⛅</div>
+                        <div class="btn-select btn-emoji btn-sq" id="p_t" onclick="setPeriodo('tarde')">☀️</div>
+                        <div class="btn-select btn-emoji btn-sq" id="p_n" onclick="setPeriodo('noche')">🌙</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="f-row">
+                    <div class="f-field">
+                        <label class="f-label" onclick="copiarCampo('numDoc', this)">Documento (RUC/DNI)</label>
+                        <input type="text" id="numDoc" placeholder="...">
+                    </div>
+                    <div class="f-field">
+                        <label class="f-label" onclick="copiarCampo('idCom', this)">ID Comercio</label>
+                        <input type="text" id="idCom" placeholder="ID">
+                    </div>
+                    <div class="f-field">
+                        <label class="f-label" onclick="copiarCampo('ticket', this)">Ticket</label>
+                        <input type="text" id="ticket" placeholder="#">
+                    </div>
+                </div>
+                <div class="f-field">
+                    <label class="f-label" onclick="copiarCampo('motivo', this)">Motivo</label>
+                    <textarea id="motivo" placeholder="Resumen de la atención..."></textarea>
+                </div>
+
+                <button class="btn-add" onclick="agregarHistorial()">Añadir al Historial</button>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+                    <span class="label-s">Historial del día</span>
+                    <span id="counterLabel" style="font-size: 0.6rem; font-weight: bold;">TOTAL: 0</span>
+                </div>
+                <div id="historyBox" class="hist-view">Historial en progreso...</div>
+                
+                <div class="footer-actions">
+                    <button class="btn-foot" style="background:var(--success); color:#fff;" onclick="copiarHistorial()">📋 Copiar todo</button>
+                    <button id="btnEditHist" class="btn-foot" style="background:var(--accent); color:#fff;" onclick="editarHistorial()">✏️ Editar</button>
+                    <button class="btn-foot" style="background:var(--warning); color:#000;" onclick="descargarHistorial()">💾 Exportar .txt</button>
+                    <button class="btn-foot" style="background:var(--danger); color:#fff;" onclick="limpiarTodoHist()">🗑️ Limpiar historial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HERRAMIENTA 2: NOTAS -->
+    <section id="tool-notas" class="tool-container">
+        <div class="card">
+            <h2 onclick="toggleTheme()" title="Cambiar a Modo Claro/Oscuro">Editor de Gestión ✅</h2>
+            <div class="cismo-label">Asistente de Redacción y Ortografía</div>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--danger);">
+            <div class="note-header" style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                <span class="label-mini" style="color: var(--danger); font-size:0.6rem; font-weight:bold;">🚨 IMPORTANTE / PRIORIDAD</span>
+                <div class="action-bar">
+                    <button class="mini-btn" onclick="copyNote('imp')">Copiar</button>
+                    <button class="mini-btn" onclick="clearNote('imp')">Limpiar</button>
+                </div>
+            </div>
+            <textarea id="note-imp" spellcheck="true" placeholder="Escribe aquí los pendientes críticos..."></textarea>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--success);">
+            <div class="note-header" style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                <span class="label-mini" style="color: var(--success); font-size:0.6rem; font-weight:bold;">📝 NOTAS BÁSICAS / PLANTILLAS</span>
+                <div class="action-bar">
+                    <button class="mini-btn" onclick="copyNote('bas')">Copiar</button>
+                    <button class="mini-btn" onclick="clearNote('bas')">Limpiar</button>
+                </div>
+            </div>
+            <textarea id="note-bas" spellcheck="true" placeholder="Anotaciones rápidas o textos frecuentes..."></textarea>
+        </div>
+        <div class="note-alert">
+            <b>🛡️ REGLA DE REDACCIÓN:</b> El corrector ortográfico está activo. Revisa las palabras subrayadas en rojo.
+        </div>
+    </section>
+
+    <!-- HERRAMIENTA 3: SOPORTE -->
+    <section id="tool-soporte" class="tool-container">
+        <div class="card">
+            <h2 onclick="toggleTheme()" title="Cambiar a Modo Claro/Oscuro">Directorio Culqi ✅</h2>
+            <div class="cismo-label">COMPAÑIA INCUBADORA DE SOLUCIONES MOVILES S.A. - CISMO S.A.</div>
+            <div class="info-grid" style="margin-top: 5px;">
+                <div class="info-item">
+                    <span class="label-mini">WhatsApp Culqi</span>
+                    <b style="color:var(--success)">946 365 851</b>
+                </div>
+                <div class="info-item">
+                    <span class="label-mini">Telemarketing</span>
+                    <b style="color:var(--text)">01 2002440</b>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="label-mini">Horario Telemarketing</span>
+                <span style="font-weight: 500; font-size:0.75rem;">LUN-VIE: 10:15 - 17:00 | SAB: 09:00 - 14:00</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="border-color: var(--warning)">Información Operativa</h2>
+            
+            <div class="note-alert" style="margin-bottom: 8px;">
+                <span class="label-mini" style="color: var(--accent); margin-bottom: 2px;">KAM</span>
+                Queremos informarte que tienes un gerente de cuentas, le brindo el numero de contacto para una atención personalizada.
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label-mini">DAE</span>
+                    <b style="font-size: 0.75rem;">VISA Y MASTERCARD</b>
+                </div>
+                <div class="info-item">
+                    <span class="label-mini">Factura</span>
+                    <b style="font-size: 0.75rem;">Amex, Diners, P.E y QR</b>
+                </div>
+            </div>
+
+            <div class="info-item" style="text-align: left; margin-top: 8px;">
+                <span class="label-mini">Códigos de Transacción</span>
+                <ul style="padding-left: 20px; margin-top: 5px; font-size: 0.75rem; color: var(--text-dim); line-height: 1.5;">
+                    <li><b>f002</b> transacciones</li>
+                    <li><b>f004</b> ventas</li>
+                    <li><b>f007</b> membresia</li>
+                    <li><b>f005</b> contometros</li>
+                    <li><b>f001</b> DAE</li>
+                </ul>
+            </div>
+
+            <div class="info-grid" style="margin-top: 8px;">
+                <div class="info-item" style="text-align: left;">
+                    <span class="label-mini">RED POS</span>
+                    <ul style="padding-left: 15px; margin-top: 5px; font-size: 0.7rem; color: var(--text-dim); line-height: 1.5;">
+                        <li><b>CARTERIZADO:</b><br>Lima 12H / Prov 24H</li>
+                        <li style="margin-top: 6px;"><b>NO CARTERIZADO:</b><br>Lima 24H / Prov 48H</li>
+                    </ul>
+                </div>
+                <div class="info-item" style="text-align: left;">
+                    <span class="label-mini">Logística Contometros</span>
+                    <ul style="padding-left: 15px; margin-top: 5px; font-size: 0.7rem; color: var(--text-dim); line-height: 1.5;">
+                        <li><b>Lima:</b> 3-5 días H</li>
+                        <li><b>Prov:</b> 5-8 días H</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-grid" style="margin-top: 8px;">
+                <div class="info-item">
+                    <span class="label-mini">Movistar</span>
+                    <span style="font-family: monospace; font-size: 0.75rem; color: var(--text); font-weight: bold;">VD_LBB_CULQI</span>
+                </div>
+                <div class="info-item">
+                    <span class="label-mini">Claro</span>
+                    <span style="font-family: monospace; font-size: 0.75rem; color: var(--text); font-weight: bold;">VD_LBX_CULQI</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="border-color: var(--success)">Tiempos de Respuesta</h2>
+            <table class="sla-table">
+                <tr><td>Consultas</td><td style="text-align:right; font-weight:bold; color:var(--success)">24 hrs hábiles</td></tr>
+                <tr><td>Solicitudes</td><td style="text-align:right; font-weight:bold; color:var(--success)">48 hrs hábiles</td></tr>
+                <tr><td>Incidente Técnico</td><td style="text-align:right; font-weight:bold; color:var(--success)">48 hrs hábiles</td></tr>
+                <tr><td>Reclamos</td><td style="text-align:right; font-weight:bold; color:var(--success)">72 hrs hábiles</td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <h2>Protocolos de Validación</h2>
+            <div class="val-tabs">
+                <button id="t1" class="tab-btn active" onclick="showVal(1)">Nivel 1</button>
+                <button id="t2" class="tab-btn" onclick="showVal(2)">Nivel 2</button>
+                <button id="t3" class="tab-btn" onclick="showVal(3)">Excepciones</button>
+            </div>
+            <div id="v1" class="val-content active">
+                <div style="color: var(--accent); font-weight: bold; margin-bottom: 8px;">CAMBIO CONFIGURACIÓN COMERCIO</div>
+                <div class="step"><b>Razón Social</b> (Si tiene +1 ID, pedir Nombre Comercial).</div>
+                <div class="step"><b>RUC / DNI</b>.</div>
+                <div class="step">Foto selfie con y del <b>DNI</b>.</div>
+                <div class="step">Nombre del <b>Banco</b> (Abonos).</div>
+                <div class="step"><b>Filtro:</b> ¿Fecha y monto de última venta o abono?</div>
+            </div>
+            <div id="v2" class="val-content">
+                <div style="color: var(--accent); font-weight: bold; margin-bottom: 8px;">VALIDACIÓN ESTÁNDAR</div>
+                <div class="step"><b>Razón Social</b> (Nombre comercial solo si tiene +1 ID).</div>
+                <div class="step"><b>RUC / DNI</b>.</div>
+                <div class="step"><b>Correo Electrónico</b> (Admin Panel o Usuarios CulqiPanel).</div>
+            </div>
+            <div id="v3" class="val-content">
+                <div style="color: var(--success); font-weight: bold; margin-bottom: 8px;">CASOS QUE NO APLICAN VALIDACIÓN</div>
+                <div class="step">Seguimiento de ticket.</div>
+                <div class="step">Incidencias técnicas.</div>
+                <div class="step">Capacitaciones / Tipificaciones diversas.</div>
+            </div>
+            <div class="note-alert" style="border-left-color: var(--danger); background: rgba(216, 67, 21, 0.08); color: var(--danger)">
+                <b>⚠️ REGLA DE ORO:</b> Si el comercio no recuerda alguna información, solicitar <b>FOTO SELFIE</b>.
+            </div>
+        </div>
+    </section>
+
+    <!-- HERRAMIENTA 4: TIPIFICADOR -->
+    <section id="tool-tipificador" class="tool-container">
+        <div class="card">
+            <h2 onclick="toggleTheme()" title="Cambiar a Modo Claro/Oscuro">Tipificación Rápida ✅</h2>
+            <div class="cismo-label">Copiado con un solo click</div>
+
+            <div class="category-title">🔍 Consultas</div>
+            <div class="grid-buttons">
+                <button class="btn-tip cat-consulta" onclick="copyTip('Comercio consulta por sus abonos. Se brinda información detallada según sistema.')">
+                    <b>Consulta abono</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-consulta" onclick="copyTip('Comercio consulta por sus transacciones. Se valida estado en plataforma.')">
+                    <b>Consulta transacciones</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-consulta" onclick="copyTip('Comercio consulta por su ticket. Se brinda estado actual del requerimiento.')">
+                    <b>Consulta estado de ticket</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-consulta" onclick="copyTip('Comercio consulta por comisiones. Se procede a explicar el desglose de tasas vigentes.')">
+                    <b>Consulta comisiones</b> <span>📋</span>
+                </button>
+            </div>
+
+            <div class="category-title">📥 Solicitudes</div>
+            <div class="grid-buttons">
+                <button class="btn-tip cat-solicitud" onclick="copyTip('Comercio solicita cambiar correo electrónico.')">
+                    <b>Solicitar cambiar correo</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-solicitud" onclick="copyTip('Comercio solicita cambiar cuenta de banco.')">
+                    <b>Solicita cambiar cta de banco</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-solicitud" onclick="copyTip('Comercio solicita contómetros. Se envía link de pago.')">
+                    <b>Solicita comprar contómetros</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-solicitud" onclick="copyTip('Comercio solicita contómetros. Se genera solicitud de contómetros gratuitos.')">
+                    <b>Solicita contómetros gratuitos</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-solicitud" onclick="copyTip('Comercio solicita comprobante. Se envía comprobante.')">
+                    <b>Solicita comprobante</b> <span>📋</span>
+                </button>
+            </div>
+
+            <div class="category-title">⚠️ Reclamos / Incidencias</div>
+            <div class="grid-buttons">
+                <button class="btn-tip cat-reclamo" onclick="copyTip('Comercio reclama por no haber recibido su abono. Se ingresa reclamo por medio de ticket.')">
+                    <b>Reclamo por abono no realizado</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-incidencia" onclick="copyTip('Comercio solicita visita técnica. Se genera reporte por falla de terminal.')">
+                    <b>Incidente con visita</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-incidencia" onclick="copyTip('Comercio corta llamada de forma imprevista. Se finaliza gestión.')">
+                    <b>Corta llamada</b> <span>📋</span>
+                </button>
+                <button class="btn-tip cat-incidencia" onclick="copyTip('Se libera llamada de comercio por no responder al contacto (Llamada silenciosa).')">
+                    <b>Liberación de llamada</b> <span>📋</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- HERRAMIENTA 5: CALCULADORA -->
+    <section id="tool-calculadora" class="tool-container">
+        <div class="card">
+            <h2 onclick="toggleTheme()" title="Cambiar a Modo Claro/Oscuro">Calculadora de Comisión ✅</h2>
+            
+            <div class="f-row">
+                <div class="f-col">
+                    <label>Monto Base (S/)</label>
+                    <input type="number" id="monto" placeholder="Ej: 1000" oninput="calcular()">
+                </div>
+
+                <div class="f-col">
+                    <label>Porcentaje</label>
+                    <select id="comisionSel" onchange="toggleOtro()">
+                        <option value="2.99">2.99%</option>
+                        <option value="3.44">3.44%</option>
+                        <option value="3.99">3.99%</option>
+                        <option value="otro">Otro (Personalizado)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="otroGrupo" class="f-col hidden">
+                <label>Ingrese el %</label>
+                <input type="number" id="otroValor" placeholder="Ej: 5" oninput="calcular()">
+            </div>
+
+            <label class="checkbox-container">
+                <input type="checkbox" id="incluirIgv" checked onchange="calcular()">
+                <span>Incluir IGV (18% sobre comisión)</span>
+            </label>
+
+            <div class="results-box">
+                <div class="result-item">
+                    <span class="f-label">Comisión:</span>
+                    <span class="val-desc" id="resComision">S/ 0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="f-label">IGV (18% sobre com.):</span>
+                    <span class="val-desc" id="resIgv">S/ 0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="f-label">Total Descontado:</span>
+                    <span class="val-desc" style="color:var(--danger)" id="resDescuento">- S/ 0.00</span>
+                </div>
+                <div class="result-item" style="border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 5px;">
+                    <span class="f-label">Monto que sobra:</span>
+                    <span class="val-total" id="resSobra">S/ 0.00</span>
+                </div>
+            </div>
+
+            <div class="speech-container">
+                <label style="margin-bottom: 8px; display: block; color: var(--accent);">Explicación Detallada</label>
+                <div id="speechText" class="speech-text" onclick="copiarSpeechCalc()">Ingrese un monto y porcentaje para generar la explicación...</div>
+            </div>
+
+            <button class="btn-main" onclick="copiarSpeechCalc()">📋 Copiar Explicación</button>
+        </div>
+    </section>
+
+    <!-- HERRAMIENTA 6: PLANTILLAS -->
+    <section id="tool-plantillas" class="tool-container">
+        <div class="card">
+            <h2 onclick="toggleTheme()" title="Clic para cambiar tema">Plantillas By L. ✅</h2>
+            
+            <div id="botonesPlantillas">
+                <button class="btn-plantilla btn-principal" onclick="irPrincipal()">&#8962; Principal</button>
+                <button class="btn-plantilla" onclick="togglePlantilla('cbancaria', this)">C.Bancaria</button>
+                <button class="btn-plantilla" onclick="togglePlantilla('redpos', this)">RedPOS</button>
+                <button class="btn-plantilla" onclick="togglePlantilla('contometros', this)">Compra Contometros</button>
+                <button class="btn-plantilla" onclick="togglePlantilla('gratis_contometros', this)">Gratis Contometros</button>
+                <button class="btn-plantilla" onclick="togglePlantilla('correo', this)">Correo</button>
+                <button class="btn-plantilla" onclick="togglePlantilla('cabono', this)">C.Abono</button>
+            </div>
+        </div>
+
+        <div id="seccionPlantilla" class="card" style="display:none; border: 2px solid var(--accent); background: rgba(255, 122, 0, 0.02);">
+            <div class="plantilla-titulo" id="plantillaTitulo"></div>
+            <div id="camposPlantilla"></div>
+            <button class="btn-copiar" id="btnCopiar" onclick="copiarPlantilla()">Copiar Plantilla</button>
+        </div>
+
+        <div class="card" id="camposBasicosContainer">
+            <div class="plantilla-titulo" style="text-align: center; color: var(--text);">Datos del Comercio</div>
+            <div style="text-align: center; font-size: 0.65rem; color: var(--success); margin-bottom: 10px;">
+                💡 Puedes pegar el texto de información directamente en cualquier campo para auto-rellenar.
+            </div>
+            
+            <div id="camposBasicos" class="grid-basicos">
+                <div class="campo-vertical">
+                    <label>RUC</label>
+                    <input type="text" id="b_ruc" placeholder="RUC">
+                </div>
+                <div class="campo-vertical">
+                    <label>ID</label>
+                    <input type="text" id="b_id" placeholder="ID">
+                </div>
+                <div class="campo-vertical">
+                    <label>Nombre</label>
+                    <input type="text" id="b_nombre" placeholder="Nombre">
+                </div>
+                <div class="campo-vertical">
+                    <label>Correo</label>
+                    <input type="text" id="b_correo" placeholder="Correo">
+                </div>
+                <div class="campo-vertical">
+                    <label>Teléfono</label>
+                    <input type="text" id="b_telefono" placeholder="Telefono">
+                </div>
+                <div class="campo-vertical">
+                    <label>Terminal</label>
+                    <input type="text" id="b_terminal" placeholder="Terminal">
+                </div>
+            </div>
+
+            <div id="botonesRapidos">
+                <button class="btn-rapido solicitudes" onclick="copiarSolicitud()">SOLICITUDES</button>
+                <button class="btn-rapido reclamos" onclick="copiarReclamo()">RECLAMOS</button>
+            </div>
+        </div>
+
+        <div class="card" style="padding: 15px;">
+            <button class="btn-clear" onclick="limpiarTodoPlantillas()">LIMPIAR TODO</button>
+        </div>
+    </section>
+
+    <script>
+        // === GESTIÓN GLOBAL (Tema, Toast, Navegación) ===
+        function toggleTheme() { 
+            document.body.classList.toggle('light-mode'); 
+            localStorage.setItem('unified-theme', document.body.classList.contains('light-mode') ? 'light' : 'dark'); 
+        }
+        
+        if (localStorage.getItem('unified-theme') === 'light' || 
+            localStorage.getItem('master-suite-theme') === 'light' || 
+            localStorage.getItem('c-theme') === 'light' || 
+            localStorage.getItem('plantillas_l_theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        function switchTool(toolId, btn) {
+            document.querySelectorAll('.tool-container').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.bubble').forEach(b => b.classList.remove('active'));
+            document.getElementById('tool-' + toolId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function showToast(msg, colorType = 'verde') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast visible ' + colorType;
+            setTimeout(() => {
+                t.className = 'toast';
+            }, 2000);
+        }
+
+        // === LÓGICA DASHBOARD ===
+        document.getElementById('atencionComerciosHeader').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            const card = document.getElementById('atencionComerciosCard');
+            card.classList.toggle('collapsed');
+        });
+
+        let currentCountdownIndex = 1;
+        function rotateCountdown(dir) {
+            document.getElementById(`countdownContainer${currentCountdownIndex}`).classList.remove('active');
+            currentCountdownIndex += dir;
+            if (currentCountdownIndex > 3) currentCountdownIndex = 1;
+            if (currentCountdownIndex < 1) currentCountdownIndex = 3;
+            document.getElementById(`countdownContainer${currentCountdownIndex}`).classList.add('active');
+        }
+
+        function updateCountdownTarget(id) {
+            if(id === 1) localStorage.setItem('c-entry', document.getElementById('entryTime').value);
+            else if(id === 2) localStorage.setItem('c-lunch', document.getElementById('lunchTime').value);
+            else localStorage.setItem('c-eod', document.getElementById('eodTime').value);
+            actualizarTodosLosContadores();
+        }
+
+        function actualizarTodosLosContadores() {
+            const now = new Date();
+            const valEntry = document.getElementById('entryTime').value;
+            if (!valEntry || valEntry === "00:00") { entryDisplay.innerText = "00:00:00"; entryDisplay.style.color = "var(--text-dim)"; } 
+            else { entryDisplay.innerText = calcularDiferenciaTiempo(valEntry, now); entryDisplay.style.color = "var(--accent)"; }
+
+            const valLunch = document.getElementById('lunchTime').value;
+            if (!valLunch || valLunch === "00:00") { lunchDisplay.innerText = "00:00:00"; lunchDisplay.style.color = "var(--text-dim)"; } 
+            else { lunchDisplay.innerText = calcularDiferenciaTiempo(valLunch, now); lunchDisplay.style.color = "var(--warning)"; }
+
+            const valEod = document.getElementById('eodTime').value;
+            if (!valEod || valEod === "00:00") { eodDisplay.innerText = "00:00:00"; eodDisplay.style.color = "var(--text-dim)"; } 
+            else { eodDisplay.innerText = calcularDiferenciaTiempo(valEod, now); eodDisplay.style.color = "var(--success)"; }
+        }
+
+        function calcularDiferenciaTiempo(timeVal, now) {
+            const [hours, minutes] = timeVal.split(':');
+            let target = new Date();
+            target.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            if (target < now) target.setDate(target.getDate() + 1);
+            let diff = target - now;
+            const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+            return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+
+        let timer;
+        const alertSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+
+        function startTimer(s) {
+            clearInterval(timer);
+            btnStop.style.display = "block";
+            const updateView = (secs) => {
+                const hh = Math.floor(secs/3600), mm = Math.floor((secs%3600)/60), ss = secs%60;
+                display.innerText = `${hh.toString().padStart(2,'0')}:${mm.toString().padStart(2,'0')}:${ss.toString().padStart(2,'0')}`;
+            };
+            updateView(s);
+            const then = Date.now() + s * 1000;
+            timer = setInterval(() => {
+                const left = Math.round((then - Date.now()) / 1000);
+                if (left < 0) { clearInterval(timer); updateView(0); alertSound.play(); alert("⚠️ ¡Tiempo de descanso finalizado!"); return; }
+                updateView(left);
+            }, 1000);
+        }
+        function stopTimer() { clearInterval(timer); display.innerText = "00:00:00"; btnStop.style.display = "none"; }
+        
+        let modo = 'pers', idxS = 0, jornada = 'tarde';
+        const labels = ["SALUDO", "ESPERA", "SEGUIMIENTO", "INTERMEDIO", "CIERRE"];
+
+        function setPeriodo(p) { jornada = p; document.querySelectorAll('.btn-sq').forEach(el => el.classList.remove('active')); document.getElementById(`p_${p[0]}`).classList.add('active'); actualizarSpeeches(); }
+        function setModo(m) { modo = m; document.getElementById('btnPers').classList.toggle('active', m === 'pers'); document.getElementById('btnGen').classList.toggle('active', m === 'gen'); document.getElementById('inputNombreRow').style.display = (m === 'pers') ? 'flex' : 'none'; actualizarSpeeches(); }
+        function actualizarSpeeches() {
+            let greet = (jornada === 'mañana') ? "Buenos días" : (jornada === 'tarde') ? "Buenas tardes" : "Buenas noches";
+            let despedida = (jornada === 'mañana') ? "un buen día" : (jornada === 'tarde') ? "una buena tarde" : "una buena noche";
+            let nombreVal = nombreCl.value.trim();
+            let sub = (modo === 'gen') ? "estimado" : `${prefijo.value} ${nombreVal || "..."}`;
+            localStorage.setItem('c-last-name', nombreVal); localStorage.setItem('c-last-pref', prefijo.value);
+            window.activeS = [
+                `${greet}. Bienvenido a Culqi, le saluda Daniel Quispe. ¿Cómo le puedo ayudar hoy?`,
+                `Muchas gracias, ${sub}. Por favor, permítame un momento para validar la información.`,
+                `Un momento mas en linea ${sub}, por favor.`,
+                `¿Tiene alguna consulta adicional?`,
+                `Para finalizar. Lo invito a calificar mi atención del 0 al 9, donde 9 es muy satisfecho. ¡Que tenga ${despedida} con Culqi!`
+            ];
+            irASpeech(idxS);
+        }
+        function irASpeech(i) { idxS = i; activeLabel.innerText = labels[i]; activeText.innerText = window.activeS[i]; document.querySelectorAll('.btn-emoji').forEach((d, x) => { if(x < 5) d.classList.toggle('active', x === i); }); }
+        function cambiarSpeech(d) { idxS = (idxS + d + 5) % 5; irASpeech(idxS); }
+        function copiarSpeechActual() { navigator.clipboard.writeText(activeText.innerText); speechActiveCard.style.borderColor = "var(--success)"; setTimeout(() => speechActiveCard.style.borderColor = "var(--border)", 600); showToast('Speech copiado', 'azul'); }
+
+        let hits = JSON.parse(localStorage.getItem('c-hits')) || [];
+        let nAtt = parseInt(localStorage.getItem('c-natt')) || 1;
+        let isEditing = false;
+
+        function copiarCampo(id, el) { const val = document.getElementById(id).value.trim(); if(val){ navigator.clipboard.writeText(val); el.style.color = "var(--accent)"; } else { el.style.color = "var(--danger)"; } setTimeout(() => el.style.color = "", 2000); }
+        function agregarHistorial() {
+            const d = numDoc.value.trim(); 
+            if(!d) { numDoc.focus(); numDoc.style.borderColor = "var(--danger)"; setTimeout(() => numDoc.style.borderColor = "", 2000); return; }
+            if(isEditing) { alert("Termina de editar antes de añadir nuevas entradas."); return; }
+            const horaNow = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            let t = (d.length === 8) ? "DNI" : (d.startsWith("10")) ? "RUC 10" : "RUC 20";
+            const nuevaEntrada = `[${horaNow}] Comercio ${nAtt}\nTIPO: ${t}\nNRO DOC: ${d}\nID: ${idCom.value || "N/A"}\nTICKET: ${ticket.value || "N/A"}\nMOTIVO: ${motivo.value || "..."}`;
+            hits.push(nuevaEntrada); nAtt++; localStorage.setItem('c-hits', JSON.stringify(hits)); localStorage.setItem('c-natt', nAtt);
+            renderH(); numDoc.value = idCom.value = ticket.value = motivo.value = ""; numDoc.focus();
+        }
+        function renderH() { if(isEditing) return; historyBox.innerText = hits.length ? hits.join("\n\n---\n\n") : "Vacío"; counterLabel.innerText = `TOTAL: ${hits.length}`; historyBox.scrollTop = historyBox.scrollHeight; }
+        function editarHistorial() {
+            const btn = document.getElementById('btnEditHist');
+            if (!isEditing) {
+                isEditing = true; btn.innerText = "💾 Guardar"; btn.style.background = "var(--success)"; btn.style.color = "#000";
+                const content = hits.join("\n\n---\n\n"); historyBox.innerHTML = `<textarea id="editArea" style="height:100%; width:100%; background:transparent; color:inherit; border:none; font-family:inherit; font-size:inherit; padding:0; resize:none;">${content}</textarea>`; document.getElementById('editArea').focus();
+            } else {
+                const newContent = document.getElementById('editArea').value; hits = newContent.split("\n\n---\n\n").map(h => h.trim()).filter(h => h !== ""); localStorage.setItem('c-hits', JSON.stringify(hits));
+                isEditing = false; btn.innerText = "✏️ Editar"; btn.style.background = "var(--accent)"; btn.style.color = "#fff"; renderH();
+            }
+        }
+        function copiarHistorial() { if(!hits.length) return; navigator.clipboard.writeText(hits.join("\n\n---\n\n")).then(() => { showToast('Copiado con éxito', 'verde'); }); }
+        function descargarHistorial() {
+            if(!hits.length) return;
+            const contenido = hits.join("\n\n" + "=".repeat(20) + "\n\n"); const nombreArchivo = `Gestiones_Culqi_${new Date().toLocaleDateString().replace(/\//g,'-')}.txt`;
+            const blob = new Blob([contenido], { type: 'text/plain' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombreArchivo; a.click();
+            showToast('Sincronizando con Drive... ⏳', 'azul');
+            if (!navigator.onLine) { setTimeout(() => showToast('¡ALERTA: Sin conexión a Internet! ❌', 'rojo'), 500); return; }
+            const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhyoY2UADND1Tmd-rK2BJAv7EQlYHUA6nogcp85bWFvgWWNyHlpD5NgotzlbAfhRHZ/exec"; 
+            fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ contenido: contenido, nombreArchivo: nombreArchivo }) })
+            .then(() => { showToast('¡Exportado en local y Drive! ✅', 'verde'); })
+            .catch(error => { console.error(error); showToast('¡ALERTA: Falló el guardado en Drive! ❌', 'rojo'); });
+        }
+        function limpiarTodoHist() { if(confirm("¿Estás seguro de borrar todo el historial y reiniciar el contador?")){ hits=[]; nAtt=1; isEditing = false; localStorage.removeItem('c-hits'); localStorage.removeItem('c-natt'); renderH(); } }
+
+        // === LÓGICA NOTAS ===
+        function copyNote(type) { const text = document.getElementById('note-' + type); if (!text.value) return; text.select(); document.execCommand('copy'); showToast('¡Nota copiada!', 'verde'); }
+        function clearNote(type) { if(confirm('¿Estás seguro de borrar este bloque?')) { document.getElementById('note-' + type).value = ''; } }
+
+        // === LÓGICA SOPORTE ===
+        function showVal(num) { document.querySelectorAll('.val-content').forEach(el => el.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active')); document.getElementById('v' + num).classList.add('active'); document.getElementById('t' + num).classList.add('active'); }
+
+        // === LÓGICA TIPIFICADOR ===
+        function copyTip(text) { navigator.clipboard.writeText(text).then(() => { showToast('Tipificación copiada', 'azul'); const btn = event.currentTarget; const originalBorder = btn.style.borderColor; btn.style.borderColor = 'var(--success)'; setTimeout(() => { btn.style.borderColor = originalBorder; }, 1000); }); }
+
+        // === LÓGICA CALCULADORA ===
+        function toggleOtro() { const sel = document.getElementById('comisionSel').value; const otroDiv = document.getElementById('otroGrupo'); if (sel === 'otro') { otroDiv.classList.remove('hidden'); document.getElementById('otroValor').focus(); } else { otroDiv.classList.add('hidden'); } calcular(); }
+        function calcular() {
+            const monto = parseFloat(document.getElementById('monto').value) || 0; const sel = document.getElementById('comisionSel').value; const conIgv = document.getElementById('incluirIgv').checked;
+            let porc = (sel === 'otro') ? (parseFloat(document.getElementById('otroValor').value) || 0) : parseFloat(sel);
+            const comision = monto * (porc / 100); const igv = conIgv ? (comision * 0.18) : 0; const totalDescuento = comision + igv; const sobra = monto - totalDescuento;
+            document.getElementById('resComision').innerText = 'S/ ' + comision.toFixed(2); document.getElementById('resIgv').innerText = 'S/ ' + igv.toFixed(2); document.getElementById('resDescuento').innerText = '- S/ ' + totalDescuento.toFixed(2); document.getElementById('resSobra').innerText = 'S/ ' + sobra.toFixed(2);
+            generarSpeechCalc(monto, porc, comision, igv, totalDescuento, sobra, conIgv);
+        }
+        function generarSpeechCalc(m, p, c, i, td, s, conIgv) {
+            const caja = document.getElementById('speechText'); if (m <= 0 || p <= 0) { caja.innerText = "Ingrese un monto y porcentaje para generar la explicación..."; return; }
+            const m_f = m.toFixed(2), p_f = (p / 100).toFixed(4), c_f = c.toFixed(2), i_f = i.toFixed(2), td_f = td.toFixed(2), s_f = s.toFixed(2);
+            if (conIgv) {
+                caja.innerHTML = `Estimado, le explico cómo realizar este cálculo paso a paso en su teléfono: <br><br>1. Primero, tome su monto de <strong>S/ ${m_f}</strong> y <strong>multiplíquelo</strong> por <strong>${p_f}</strong> (que representa el ${p}%). Esto le da una comisión de <span class="highlight">S/ ${c_f}</span>.<br><br>2. Luego, a ese resultado de S/ ${c_f}, lo <strong>multiplicamos</strong> por <strong>0.18</strong> para obtener el IGV, lo cual sale <span class="highlight">S/ ${i_f}</span>.<br><br>3. Ahora, <strong>sumamos</strong> ambos valores (S/ ${c_f} + S/ ${i_f}) y obtenemos el descuento total de <span class="highlight">S/ ${td_f}</span>.<br><br>4. Finalmente, a su monto inicial de S/ ${m_f} le <strong>restamos</strong> el descuento total de S/ ${td_f}, y el resultado final que usted recibe es <span class="highlight">S/ ${s_f}</span> (aplicando el redondeo de decimales correspondiente).`;
+            } else {
+                caja.innerHTML = `Estimado, le explico cómo realizar este cálculo paso a paso en su teléfono (tarjeta inafecta al IGV): <br><br>1. Tome su monto de <strong>S/ ${m_f}</strong> y <strong>multiplíquelo</strong> por <strong>${p_f}</strong> (que representa el ${p}%). Esto le da un descuento total por comisión de <span class="highlight">S/ ${c_f}</span>.<br><br>2. Finalmente, a su monto inicial de S/ ${m_f} le <strong>restamos</strong> el descuento de S/ ${c_f}, y el resultado final que usted recibe es <span class="highlight">S/ ${s_f}</span> (aplicando el redondeo de decimales correspondiente).`;
+            }
+        }
+        function copiarSpeechCalc() { const caja = document.getElementById('speechText'); const textToCopy = caja.innerText; if (textToCopy.includes("Ingrese un monto")) return; navigator.clipboard.writeText(textToCopy).then(() => { showToast('Explicación copiada', 'verde'); }); }
+
+        // === LÓGICA PLANTILLAS ===
+        const PLANTILLAS = {
+            cbancaria: { titulo: 'Cuenta Bancaria', tipo: 'simple', campos: [{ id: 'cb_nombre', label: 'NOMBRE', basico: 'b_nombre' }, { id: 'cb_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'cb_id', label: 'ID', basico: 'b_id' }, { id: 'cb_telefono', label: 'N Celular de contacto', basico: 'b_telefono' }, { id: 'cb_comercio', label: 'Nombre del comercio' }, { id: 'cb_banco', label: 'Nombre del banco' }, { id: 'cb_ncuenta', label: 'Numero de cuenta bancaria' }, { id: 'cb_cci', label: 'Numero de CCI' }, { id: 'cb_tcuenta', label: 'Tipo de cuenta bancaria' }, { id: 'cb_moneda', label: 'Tipo de moneda' }, { id: 'cb_titular', label: 'Nombre de la titularidad' }] },
+            redpos: { titulo: 'RedPOS', tipo: 'redpos', preguntas: [{ id: 'rp_p1', num: '1.', label: 'Descripción del problema principal:', prefijo: 'Comercio indica que ', textarea: true }, { id: 'rp_p2', num: '2.', label: '¿Qué acción o proceso realizaba el comercio cuando ocurrió?', prefijo: 'El comercio estaba realizando ', textarea: true }, { id: 'rp_p3', num: '3.', label: '¿Cuál fue el impacto generado?', prefijo: 'Dado el inconveniente, el comercio ', textarea: true }, { id: 'rp_p4', num: '4.', label: '¿Cuáles fueron los descartes y validaciones realizadas por el asesor?', prefijo: 'Se realizó ', textarea: true }, { id: 'rp_p5_fijo', num: '5.', label: 'Adjuntar evidencias', fijo: 'Si', textarea: false }, { id: 'rp_p6', num: '6.', label: '¿Qué solución espera el comercio?', prefijo: 'La necesidad esencial es que ', textarea: true }, { id: 'rp_p7_fijo', num: '7.', label: '¿Qué información adicional se necesita para la resolución?', fijo: 'N.A', textarea: false }, { id: 'rp_p8_fijo', num: '8.', label: 'Tickets previos relacionados:', fijo: 'N.A', textarea: false }], basicos: [{ id: 'rp_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'rp_id', label: 'ID', basico: 'b_id' }, { id: 'rp_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'rp_correo', label: 'Correo', basico: 'b_correo' }, { id: 'rp_telefono', label: 'Teléfono', basico: 'b_telefono' }, { id: 'rp_terminal', label: 'Terminal', basico: 'b_terminal' }] },
+            contometros: { titulo: 'Compra Contómetros', tipo: 'contometros', campos: [{ id: 'ct_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'ct_id', label: 'ID', basico: 'b_id' }, { id: 'ct_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'ct_correo', label: 'Correo', basico: 'b_correo' }, { id: 'ct_solicita', label: 'COMERCIO SOLICITA CONTOMETROS' }, { id: 'ct_dir', label: 'DIRECCION' }, { id: 'ct_ref', label: 'REFERENCIA' }, { id: 'ct_horario', label: 'HORARIO DE ATENCION' }, { id: 'ct_celular', label: 'CELULAR', basico: 'b_telefono' }, { id: 'ct_encargado', label: 'PERSONA ENCARGADA' }] },
+            gratis_contometros: { titulo: 'Gratis Contómetros', tipo: 'gratis_contometros', campos: [{ id: 'gc_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'gc_id', label: 'ID', basico: 'b_id' }, { id: 'gc_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'gc_correo', label: 'Correo', basico: 'b_correo' }, { id: 'gc_solicita', label: 'COMERCIO SOLICITA CONTOMETROS' }, { id: 'gc_dir', label: 'DIRECCION' }, { id: 'gc_ref', label: 'REFERENCIA' }, { id: 'gc_horario', label: 'HORARIO DE ATENCION' }, { id: 'gc_celular', label: 'CELULAR', basico: 'b_telefono' }, { id: 'gc_encargado', label: 'PERSONA ENCARGADA' }] },
+            correo: { titulo: 'Correo', tipo: 'correo', campos: [{ id: 'co_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'co_id', label: 'ID', basico: 'b_id' }, { id: 'co_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'co_correo', label: 'Correo', basico: 'b_correo' }, { id: 'co_telefono', label: 'Teléfono', basico: 'b_telefono' }, { id: 'co_terminal', label: 'Terminal', basico: 'b_terminal' }, { id: 'co_dice', label: 'Dice' }, { id: 'co_debeDecir', label: 'Debe decir' }] },
+            cabono: { titulo: 'C.Abono', tipo: 'cabono', campos: [{ id: 'ca_motivo', label: 'Motivo' }, { id: 'ca_cambio', label: 'Cambio de' }, { id: 'ca_ruc', label: 'RUC', basico: 'b_ruc' }, { id: 'ca_id', label: 'ID', basico: 'b_id' }, { id: 'ca_nombre', label: 'Nombre', basico: 'b_nombre' }, { id: 'ca_correo', label: 'Correo', basico: 'b_correo' }, { id: 'ca_telefono', label: 'Teléfono', basico: 'b_telefono' }, { id: 'ca_terminal', label: 'Terminal', basico: 'b_terminal' }] }
+        };
+        let plantillaActiva = null;
+
+        document.addEventListener('paste', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                const texto = e.clipboardData.getData('text');
+                if (texto.includes('Razón social') || texto.includes('Número de documento') || texto.includes('Detalle de comercio')) {
+                    e.preventDefault();
+                    const setValor = (baseId, valor) => {
+                        if (!valor) return;
+                        const elBase = document.getElementById(baseId); if(elBase) elBase.value = valor;
+                        if (plantillaActiva) {
+                            const p = PLANTILLAS[plantillaActiva];
+                            const todosLosCampos = [...(p.campos||[]), ...(p.basicos||[])];
+                            const campoVinculado = todosLosCampos.find(x => x.basico === baseId);
+                            if (campoVinculado) { const elDinamico = document.getElementById(campoVinculado.id); if(elDinamico) elDinamico.value = valor; }
+                        }
+                    };
+                    const ruc = texto.match(/Número de documento\s*[\n\r]+\s*(\d{11})/i); if(ruc) setValor('b_ruc', ruc[1].trim());
+                    const id = texto.match(/ID:?\s*[\n\r]*\s*(\d{10,})/i); if(id) setValor('b_id', id[1].trim());
+                    const nombre = texto.match(/Razón social\s*[\n\r]+\s*([^\n\r]+)/i); if(nombre) setValor('b_nombre', nombre[1].trim());
+                    const correo = texto.match(/Correo electrónico\s*[\n\r]+\s*([^\s]+@[^\s]+)/i); if(correo) setValor('b_correo', correo[1].trim());
+                    const tel = texto.match(/Celular\s*[\n\r]+\s*(\d{9,})/i); if(tel) setValor('b_telefono', tel[1].trim());
+                    const terminalesMatches = texto.match(/\b[A-Z0-9]{16,30}\b/g);
+                    if (terminalesMatches && terminalesMatches.length > 0) {
+                        const unicos = [...new Set(terminalesMatches)];
+                        let terminalesFormateados = (unicos.length === 1) ? unicos[0] : unicos.join(", ") + " y " + unicos.pop();
+                        setValor('b_terminal', terminalesFormateados);
+                    }
+                    showToast('✅ Datos extraídos y autocompletados', 'verde');
+                }
+            }
+        });
+
+        function irPrincipal() {
+            if (plantillaActiva) { document.getElementById('seccionPlantilla').style.display = 'none'; document.getElementById('camposBasicosContainer').style.display = 'flex'; document.querySelectorAll('.btn-plantilla').forEach(b => b.classList.remove('activo')); plantillaActiva = null; }
+        }
+        function togglePlantilla(clave, btn) {
+            const seccion = document.getElementById('seccionPlantilla'); const basicosContainer = document.getElementById('camposBasicosContainer'); const allBtns = document.querySelectorAll('.btn-plantilla:not(.btn-principal)');
+            if (plantillaActiva === clave) { seccion.style.display = 'none'; basicosContainer.style.display = 'flex'; btn.classList.remove('activo'); plantillaActiva = null; return; }
+            allBtns.forEach(b => b.classList.remove('activo')); btn.classList.add('activo');
+            const p = PLANTILLAS[clave]; document.getElementById('plantillaTitulo').textContent = p.titulo;
+            const contenedor = document.getElementById('camposPlantilla'); contenedor.innerHTML = '';
+            if (p.tipo === 'simple') renderSimple(p, contenedor); else if (p.tipo === 'redpos') renderRedPOS(p, contenedor); else if (p.tipo === 'contometros') renderContometros(p, contenedor); else if (p.tipo === 'gratis_contometros') renderGratisContometros(p, contenedor); else if (p.tipo === 'correo') renderCorreo(p, contenedor); else if (p.tipo === 'cabono') renderCAbono(p, contenedor);
+            basicosContainer.style.display = 'none'; seccion.style.display = 'flex'; plantillaActiva = clave;
+        }
+
+        function mkVertical(c) { const wrap = document.createElement('div'); wrap.className = 'campo-vertical'; const lbl = document.createElement('label'); lbl.textContent = c.label + ':'; lbl.setAttribute('for', c.id); const input = document.createElement('input'); input.type = 'text'; input.id = c.id; input.placeholder = c.label; if (c.basico) { const val = document.getElementById(c.basico)?.value || ''; if (val) input.value = val; } wrap.appendChild(lbl); wrap.appendChild(input); return wrap; }
+        function mkInline(c) { const row = document.createElement('div'); row.className = 'campo-row'; const lbl = document.createElement('label'); lbl.textContent = c.label + ':'; lbl.setAttribute('for', c.id); const input = document.createElement('input'); input.type = 'text'; input.id = c.id; input.placeholder = c.label; if (c.basico) { const val = document.getElementById(c.basico)?.value || ''; if (val) input.value = val; } row.appendChild(lbl); row.appendChild(input); return row; }
+
+        function renderSimple(p, contenedor) { const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, se actualiza cuenta de banco en 1era linea según lo solicitado por el comercio:'; contenedor.appendChild(cab); p.campos.forEach(c => contenedor.appendChild(mkVertical(c))); }
+        function renderRedPOS(p, contenedor) {
+            p.preguntas.forEach(q => {
+                const bloque = document.createElement('div'); bloque.className = 'campo-pregunta'; const lbl = document.createElement('span'); lbl.className = 'pregunta-label'; lbl.textContent = q.num + ' ' + q.label; bloque.appendChild(lbl);
+                if (q.fijo) { const fijo = document.createElement('div'); fijo.className = 'campo-fijo'; fijo.textContent = q.fijo; bloque.appendChild(fijo); } 
+                else { const ta = document.createElement('textarea'); ta.id = q.id; ta.rows = 1; ta.value = q.prefijo; ta.oninput = function () { autoAjustar(this); }; ta.addEventListener('focus', function () { if (this.value === q.prefijo) this.setSelectionRange(q.prefijo.length, q.prefijo.length); }); setTimeout(() => autoAjustar(ta), 0); bloque.appendChild(ta); }
+                contenedor.appendChild(bloque);
+            });
+            const sep = document.createElement('hr'); sep.className = 'plantilla-sep'; contenedor.appendChild(sep); const tit = document.createElement('div'); tit.className = 'plantilla-titulo'; tit.style.marginTop = '2px'; tit.textContent = 'Datos del comercio'; contenedor.appendChild(tit); p.basicos.forEach(c => contenedor.appendChild(mkInline(c)));
+        }
+        function renderContometros(p, contenedor) {
+            const cab1 = document.createElement('div'); cab1.className = 'texto-fijo-bloque'; cab1.textContent = 'Estimados, por favor su apoyo con lo siguiente:'; contenedor.appendChild(cab1);
+            const cab2 = document.createElement('div'); cab2.className = 'texto-fijo-bloque'; cab2.textContent = 'Motivo de la derivación: Comercio se comunica para poder solicitar contómetros, se valida que no hay campaña de contómetros gratis, por lo que se genera y envía link de pago.'; contenedor.appendChild(cab2);
+            p.campos.forEach((c, i) => { if (i === 2 || i === 4 || i === 5) { const sep = document.createElement('hr'); sep.className = 'plantilla-sep'; contenedor.appendChild(sep); } contenedor.appendChild(mkVertical(c)); });
+            const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); const pie = document.createElement('div'); pie.className = 'texto-fijo-bloque'; pie.textContent = 'Tickets previos: No cuenta con tickets previos.'; contenedor.appendChild(pie);
+        }
+        function renderGratisContometros(p, contenedor) {
+            const cab1 = document.createElement('div'); cab1.className = 'texto-fijo-bloque'; cab1.textContent = 'Estimados, se genera solicitud de contómetros gratuitos:'; contenedor.appendChild(cab1);
+            p.campos.forEach((c, i) => { if (i === 2 || i === 4 || i === 5) { const sep = document.createElement('hr'); sep.className = 'plantilla-sep'; contenedor.appendChild(sep); } contenedor.appendChild(mkVertical(c)); });
+            const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); const pie = document.createElement('div'); pie.className = 'texto-fijo-bloque'; pie.textContent = 'Tickets previos: No cuenta con tickets previos.'; contenedor.appendChild(pie);
+        }
+        function renderCorreo(p, contenedor) {
+            const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, comercio solicita cambio de correo y se atiende en 1era linea.'; contenedor.appendChild(cab);
+            const sep0 = document.createElement('hr'); sep0.className = 'plantilla-sep'; contenedor.appendChild(sep0);
+            ['co_ruc', 'co_id', 'co_nombre', 'co_correo', 'co_telefono', 'co_terminal'].forEach(id => { const c = p.campos.find(x => x.id === id); contenedor.appendChild(mkInline(c)); });
+            const sep1 = document.createElement('hr'); sep1.className = 'plantilla-sep'; contenedor.appendChild(sep1); const pie0 = document.createElement('div'); pie0.className = 'texto-fijo-bloque'; pie0.textContent = 'Tickets previos relacionados: NO'; contenedor.appendChild(pie0);
+            const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); contenedor.appendChild(mkVertical(p.campos.find(x => x.id === 'co_dice'))); contenedor.appendChild(mkVertical(p.campos.find(x => x.id === 'co_debeDecir')));
+            const sep3 = document.createElement('hr'); sep3.className = 'plantilla-sep'; contenedor.appendChild(sep3); const pie1 = document.createElement('div'); pie1.className = 'texto-fijo-bloque'; pie1.textContent = 'Pasa validación Nivel1'; contenedor.appendChild(pie1);
+            setTimeout(() => { const elCorreo = document.getElementById('co_correo'); const elDice = document.getElementById('co_dice'); if (elCorreo && elDice) { if (!elDice.value && elCorreo.value) elDice.value = elCorreo.value; elCorreo.addEventListener('input', () => { elDice.value = elCorreo.value; }); } }, 60);
+        }
+        function renderCAbono(p, contenedor) {
+            const cab = document.createElement('div'); cab.className = 'texto-fijo-bloque'; cab.textContent = 'Estimados, su apoyo con lo siguiente, por favor: Cliente solicita cambiar el tipo de abono,'; contenedor.appendChild(cab);
+            const wMotivo = document.createElement('div'); wMotivo.className = 'campo-vertical'; const lblM = document.createElement('label'); lblM.textContent = 'Motivo de cambio:'; lblM.setAttribute('for', 'ca_motivo'); const inpM = document.createElement('input'); inpM.type = 'text'; inpM.id = 'ca_motivo'; inpM.placeholder = 'descripción...'; wMotivo.appendChild(lblM); wMotivo.appendChild(inpM); contenedor.appendChild(wMotivo);
+            const sep0 = document.createElement('hr'); sep0.className = 'plantilla-sep'; contenedor.appendChild(sep0);
+            const wCambio = document.createElement('div'); wCambio.className = 'campo-vertical'; const lblC = document.createElement('label'); lblC.textContent = 'Cambio de:'; lblC.setAttribute('for', 'ca_cambio'); const inpC = document.createElement('input'); inpC.type = 'text'; inpC.id = 'ca_cambio'; inpC.placeholder = 'T a T'; wCambio.appendChild(lblC); wCambio.appendChild(inpC); contenedor.appendChild(wCambio);
+            const sep1 = document.createElement('hr'); sep1.className = 'plantilla-sep'; contenedor.appendChild(sep1);
+            ['ca_ruc', 'ca_id', 'ca_nombre', 'ca_correo', 'ca_telefono', 'ca_terminal'].forEach(id => { const c = p.campos.find(x => x.id === id); contenedor.appendChild(mkInline(c)); });
+            const sep2 = document.createElement('hr'); sep2.className = 'plantilla-sep'; contenedor.appendChild(sep2); const pie1 = document.createElement('div'); pie1.className = 'texto-fijo-bloque'; pie1.textContent = 'Validación Nivel 1'; contenedor.appendChild(pie1); const pie2 = document.createElement('div'); pie2.className = 'texto-fijo-bloque'; pie2.textContent = 'Tickets previos relacionados: NO'; contenedor.appendChild(pie2);
+        }
+
+        function copiarPlantilla() {
+            if (!plantillaActiva) return;
+            const v = id => (document.getElementById(id)?.value || '').trim(); let texto = '';
+            if (plantillaActiva === 'cbancaria') { texto = 'Estimados, se actualiza cuenta de banco en 1era linea según lo solicitado por el comercio:\n\n' + 'NOMBRE: ' + v('cb_nombre') + '\nRUC: ' + v('cb_ruc') + '\nID: ' + v('cb_id') + '\nN Celular de contacto: ' + v('cb_telefono') + '\nPaso la validación Nivel 1\n' + 'Datos de la cuenta bancaria:\nNombre del comercio: ' + v('cb_comercio') + '\nNombre del banco: ' + v('cb_banco') + '\nNumero de cuenta bancaria: ' + v('cb_ncuenta') + '\nNumero de CCI: ' + v('cb_cci') + '\nTipo de cuenta bancaria: ' + v('cb_tcuenta') + '\nTipo de moneda: ' + v('cb_moneda') + '\nNombre de la titularidad: ' + v('cb_titular') + '\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            if (plantillaActiva === 'redpos') { const p = PLANTILLAS.redpos; let bloque = ''; p.preguntas.forEach(q => { bloque += q.num + ' ' + q.label + '\n' + (q.fijo ? q.fijo : v(q.id)) + '\n\n'; }); texto = 'Estimados, su apoyo con lo siguiente, por favor:\n\n' + bloque.trimEnd() + '\n\n' + 'RUC: ' + v('rp_ruc') + '\nID: ' + v('rp_id') + '\nNombre: ' + v('rp_nombre') + '\nCorreo: ' + v('rp_correo') + '\nTeléfono: ' + v('rp_telefono') + '\nTerminal: ' + v('rp_terminal') + '\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            if (plantillaActiva === 'contometros') { texto = 'Estimados, por favor su apoyo con lo siguiente:\n\n' + 'Motivo de la derivación: Comercio se comunica para poder solicitar contómetros, se valida que no hay campaña de contómetros gratis, por lo que se genera y envía link de pago.\n\n' + 'RUC: ' + v('ct_ruc') + '\nID: ' + v('ct_id') + '\n\nNombre: ' + v('ct_nombre') + '\nCorreo: ' + v('ct_correo') + '\n\nCOMERCIO SOLICITA CONTOMETROS: ' + v('ct_solicita') + '\n\n' + 'DIRECCION: ' + v('ct_dir') + '\nREFERENCIA: ' + v('ct_ref') + '\nHORARIO DE ATENCION: ' + v('ct_horario') + '\nCELULAR: ' + v('ct_celular') + '\nPERSONA ENCARGADA: ' + v('ct_encargado') + '\n\n' + 'Tickets previos: No cuenta con tickets previos.\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            if (plantillaActiva === 'gratis_contometros') { texto = 'Estimados, se genera solicitud de contómetros gratuitos:\n\n' + 'RUC: ' + v('gc_ruc') + '\nID: ' + v('gc_id') + '\n\nNombre: ' + v('gc_nombre') + '\nCorreo: ' + v('gc_correo') + '\n\nCOMERCIO SOLICITA CONTOMETROS: ' + v('gc_solicita') + '\n\n' + 'DIRECCION: ' + v('gc_dir') + '\nREFERENCIA: ' + v('gc_ref') + '\nHORARIO DE ATENCION: ' + v('gc_horario') + '\nCELULAR: ' + v('gc_celular') + '\nPERSONA ENCARGADA: ' + v('gc_encargado') + '\n\n' + 'Tickets previos: No cuenta con tickets previos.\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            if (plantillaActiva === 'correo') { texto = 'Estimados, comercio solicita cambio de correo y se atiende en 1era linea.\n\n' + 'RUC: ' + v('co_ruc') + '\nID: ' + v('co_id') + '\nNombre: ' + v('co_nombre') + '\nCorreo: ' + v('co_correo') + '\nTeléfono: ' + v('co_telefono') + '\nTerminal: ' + v('co_terminal') + '\n\nTickets previos relacionados: NO\n\n' + 'Dice: ' + v('co_dice') + '\nDebe decir: ' + v('co_debeDecir') + '\n\nPasa validación Nivel1\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            if (plantillaActiva === 'cabono') { texto = 'Estimados, su apoyo con lo siguiente, por favor: Cliente solicita cambiar el tipo de abono, ' + v('ca_motivo') + '\n\n' + 'Cambio de ' + v('ca_cambio') + '\n\n' + 'RUC: ' + v('ca_ruc') + '\nID: ' + v('ca_id') + '\nNombre: ' + v('ca_nombre') + '\nCorreo: ' + v('ca_correo') + '\nTeléfono: ' + v('ca_telefono') + '\nTerminal: ' + v('ca_terminal') + '\n\nValidación Nivel 1\n\nTickets previos relacionados: NO\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; }
+            copiarTextoP(texto, 'verde', 'Copiado!');
+        }
+
+        function copiarSolicitud() { const v = id => (document.getElementById(id)?.value || '').trim(); const texto = 'Estimados, su apoyo con lo siguiente, por favor:\n\n' + 'RUC: ' + v('b_ruc') + '\nID: ' + v('b_id') + '\nNombre: ' + v('b_nombre') + '\nCorreo: ' + v('b_correo') + '\nTeléfono: ' + v('b_telefono') + '\nTerminal: ' + v('b_terminal') + '\n\nTickets previos relacionados: NO\nPASA VALIDACION N1/N2\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; copiarTextoP(texto, 'azul', 'Solicitud copiada!'); }
+        function copiarReclamo() { const v = id => (document.getElementById(id)?.value || '').trim(); const texto = 'Estimados, su apoyo, por favor, comercio indica el siguiente reclamo:\n\n' + '1. Descripción del problema principal:\nComercio reclama por\n\n' + '2. ¿Qué acción o proceso realizaba el comercio cuando ocurrió?\nRealizando\n\n' + '3. ¿Cuál fue el impacto generado?\nComercio\n\n' + '4. ¿Cuáles fueron los descartes y validaciones realizadas por el asesor?\nSe valida que\n\n' + '5. Adjuntar evidencias\n\n' + '6. ¿Qué solución espera el comercio?\nSolicita\n\n' + '7. ¿Qué información adicional se necesita para la resolución?\n' + 'RUC: ' + v('b_ruc') + '\nID: ' + v('b_id') + '\nNombre: ' + v('b_nombre') + '\nCorreo: ' + v('b_correo') + '\nTeléfono: ' + v('b_telefono') + '\nTerminal: ' + v('b_terminal') + '\n\n8. Tickets previos relacionados: NO\n\nDaniel Q. Ramos\nCustomer Care - Call center.'; copiarTextoP(texto, 'naranja', 'Reclamo copiado!'); }
+
+        function copiarTextoP(texto, colorType, msg) {
+            const hacer = () => showToast(msg, colorType);
+            if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(texto).then(hacer); } 
+            else { const el = document.createElement('textarea'); el.value = texto; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el); hacer(); }
+            if (plantillaActiva) { const btn = document.getElementById('btnCopiar'); if (btn) { const ogText = btn.textContent; btn.textContent = 'Copiado'; btn.classList.add('copiado'); setTimeout(() => { btn.textContent = ogText; btn.classList.remove('copiado'); }, 2000); } }
+        }
+
+        function autoAjustar(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+        function limpiarTodoPlantillas() {
+            ['b_ruc', 'b_id', 'b_nombre', 'b_correo', 'b_telefono', 'b_terminal'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            if (plantillaActiva) {
+                const p = PLANTILLAS[plantillaActiva]; const todos = [...(p.campos || []), ...(p.basicos || []), ...(p.preguntas || []).filter(q => !q.fijo)];
+                todos.forEach(c => { const el = document.getElementById(c.id); if (el) { el.value = c.prefijo || ''; autoAjustar(el); } });
+                ['co_dice', 'co_debeDecir', 'ca_motivo', 'ca_cambio'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            }
+        }
+
+        // === INICIALIZACIÓN GLOBAL ===
+        window.addEventListener('DOMContentLoaded', () => {
+            // Inicializar Dashboard
+            document.getElementById('entryTime').value = localStorage.getItem('c-entry') || "08:00"; 
+            document.getElementById('lunchTime').value = localStorage.getItem('c-lunch') || "13:00"; 
+            document.getElementById('eodTime').value = localStorage.getItem('c-eod') || "18:00"; 
+            actualizarTodosLosContadores();
+            setInterval(actualizarTodosLosContadores, 1000);
+
+            nombreCl.value = localStorage.getItem('c-last-name') || '';
+            prefijo.value = localStorage.getItem('c-last-pref') || 'Sr.';
+            const curH = new Date().getHours(); 
+            setPeriodo(curH < 12 ? 'mañana' : curH < 18 ? 'tarde' : 'noche'); 
+            setModo('pers');
+            renderH();
+
+            // Atajos de teclado Dashboard
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 'Enter' && document.getElementById('tool-dashboard').classList.contains('active')) { agregarHistorial(); }
+                if (!['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && document.getElementById('tool-dashboard').classList.contains('active')) {
+                    if (e.key >= '1' && e.key <= '5') { irASpeech(parseInt(e.key) - 1); }
+                }
+            });
+
+            // Inicializar Calculadora
+            calcular();
+        });
+
+    </script>
+</body>
+</html>
